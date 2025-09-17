@@ -16,8 +16,9 @@ export default class CourseItemDetails extends Component {
     const {id} = params
     console.log(id)
     const response = await fetch(`https://apis.ccbp.in/te/courses/${id}`)
-    const data = await response.json()
+    
     if (response.ok) {
+      const data = await response.json()
       const updatedData = {
         description: data.course_details.description,
         id: data.course_details.id,
